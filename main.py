@@ -6,7 +6,7 @@ spark = SparkSession.builder \
 
 spark.read\
   .option("header", "true")\
-  .csv("book/data/retail-data/all/online-retail-dataset.csv")\
+  .csv("/mnt/book/data/retail-data/all/online-retail-dataset.csv")\
   .repartition(3)\
   .selectExpr("instr(Description, 'GLASS') >= 1 as is_glass")\
   .groupBy("is_glass")\
